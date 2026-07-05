@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Eetay - شبکه اجتماعی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000;
+            color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+        }
+
+        .app-container {
+            max-width: 390px;
+            width: 100%;
+            height: 100vh;
+            max-height: 844px;
+            background: rgba(20, 20, 22, 0.92);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 0;
+            padding: 8px 12px 70px;
+            box-shadow: none;
+            border: none;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        @media (min-width: 400px) {
+            .app-container {
+                border-radius: 44px;
+                padding: 16px 12px 80px;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                height: 780px;
+            }
+        }
+
+        .app-container::-webkit-scrollbar {
+            width: 3px;
+        }
+        .app-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .app-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 8px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 0.3px;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 4px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .app-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #a0a0b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .app-title span {
+            font-weight: 300;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 14px;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.3);
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .auth-tab.active {
+            background: rgba(94, 92, 230, 0.15);
+            border-color: #5e5ce6;
+            color: #fff;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 28px;
+            padding: 20px 16px;
+            margin: 8px 0 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 13px 16px;
+            margin: 6px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 40px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .auth-card input:focus {
+            border-color: #5e5ce6;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .auth-card input::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn {
+            background: #5e5ce6;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            margin: 4px 0;
+            letter-spacing: 0.3px;
+            box-shadow: 0 6px 14px rgba(94, 92, 230, 0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: none;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .btn-danger {
+            background: #e65c5c;
+            box-shadow: 0 6px 14px rgba(230, 92, 92, 0.2);
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 6px 16px;
+            font-size: 12px;
+        }
+
+        .tab-bar {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 40px;
+            padding: 4px;
+            margin: 12px 0 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .tab-item {
+            padding: 7px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+            text-align: center;
+        }
+
+        .tab-item.active {
+            background: rgba(94, 92, 230, 0.2);
+            color: #fff;
+        }
+
+        .composer {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .composer textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 15px;
+            resize: none;
+            min-height: 60px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .composer textarea::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .composer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .composer-actions i {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            margin-left: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .composer-actions i:hover {
+            color: #5e5ce6;
+        }
+
+        .composer-actions .btn {
+            width: auto;
+            padding: 6px 22px;
+            font-size: 13px;
+        }
+
+        .feed-item {
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: 20px;
+            padding: 14px 12px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .feed-item .user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .feed-item .user .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5e5ce6, #b45ce6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #fff;
+            flex-shrink: 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .feed-item .user .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .feed-item .user .username {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .feed-item .user .tick {
+            font-size: 13px;
+            margin-left: 2px;
+        }
+
+        .tick-blue {
+            color: #5e5ce6;
+        }
+        .tick-purple {
+            color: #b45ce6;
+        }
+        .tick-gold {
+            color: #d4a53a;
+        }
+
+        .feed-item .user .owner-tag {
+            background: rgba(94, 92, 230, 0.2);
+            padding: 1px 10px;
+            border-radius: 40px;
+            font-size: 9px;
+            font-weight: 700;
+            color: #5e5ce6;
+            letter-spacing: 0.3px;
+        }
+
+        .feed-item .user .ghost {
+            font-size: 14px;
+            filter: drop-shadow(0 0 8px rgba(180, 92, 230, 0.3));
+        }
+
+        .feed-item .user .time {
+            font-weight: 400;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.25);
+            margin-right: auto;
+        }
+
+        .feed-item .content {
+            margin: 8px 0 4px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+        }
+
+        .feed-item .media-content {
+            border-radius: 16px;
+            margin: 8px 0;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .feed-item .media-content img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .feed-item .actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+        }
+
+        .feed-item .actions i {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .feed-item .actions i:hover {
+            color: #5e5ce6;
+        }
+
+        .feed-item .actions i.liked {
+            color: #e65c5c;
+        }
+
+        .comments-section {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .comments-section .comment {
+            display: flex;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 13px;
+        }
+
+        .comments-section .comment .avatar-small {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5e5ce6, #b45ce6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .comments-section .comment .avatar-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .comments-section .comment .comment-text {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .comments-section .comment .comment-text strong {
+            color: #fff;
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .comment-input input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 40px;
+            padding: 8px 14px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .comment-input input:focus {
+            border-color: #5e5ce6;
+        }
+
+        .comment-input .btn {
+            width: auto;
+            padding: 6px 16px;
+            font-size: 12px;
+        }
+
+        .follow-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 3px 14px;
+            border-radius: 40px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .follow-btn.following {
+            background: #5e5ce6;
+            border-color: #5e5ce6;
+        }
+
+        .follow-btn.owner-follow {
+            background: rgba(212, 165, 58, 0.15);
+            border-color: rgba(212, 165, 58, 0.2);
+            cursor: default;
+            color: #d4a53a;
+        }
+
+        .dm-list {
+            margin-top: 10px;
+        }
+
+        .dm-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .dm-item:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34c759;
+            display: inline-block;
+            margin-right: 4px;
+        }
+
+        .offline-dot {
+            background: #555;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mt-8 {
+            margin-top: 8px;
+        }
+
+        .text-muted {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+        }
+
+        .channel-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .channel-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .profile-header {
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5e5ce6, #b45ce6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #fff;
+            margin: 0 auto 10px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-avatar .upload-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 4px;
+            font-size: 10px;
+            text-align: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .profile-avatar:hover .upload-overlay {
+            opacity: 1;
+        }
+
+        #avatarInput {
+            display: none;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 10px 0;
+        }
+
+        .profile-stats .stat {
+            text-align: center;
+        }
+
+        .profile-stats .stat .num {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .profile-stats .stat .label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-bio {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin: 6px 0 12px;
+            padding: 0 10px;
+        }
+
+        .profile-tabs {
+            display: flex;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 12px;
+            padding-top: 8px;
+        }
+
+        .profile-tabs .ptab {
+            flex: 1;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .profile-tabs .ptab.active {
+            color: #fff;
+            border-bottom-color: #5e5ce6;
+        }
+
+        .profile-posts {
+            margin-top: 6px;
+        }
+
+        .profile-posts .mini-post {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            font-size: 13px;
+        }
+
+        .profile-posts .mini-post .mini-text {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .profile-posts .mini-post .mini-meta {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.2);
+            margin-top: 4px;
+        }
+
+        .owner-panel {
+            margin-top: 16px;
+            background: rgba(180, 92, 230, 0.04);
+            border-radius: 24px;
+            padding: 14px;
+            border: 1px solid rgba(180, 92, 230, 0.08);
+        }
+
+        .owner-panel h4 {
+            color: #b45ce6;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .owner-panel .panel-row {
+            display: flex;
+            gap: 8px;
+            margin: 6px 0;
+            flex-wrap: wrap;
+        }
+
+        .owner-panel .panel-row .btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .owner-panel input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 40px;
+            padding: 8px 14px;
+            color: #fff;
+            width: 100%;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .owner-panel input:focus {
+            border-color: #5e5ce6;
+        }
+
+        .ban-btn {
+            background: rgba(230, 92, 92, 0.1);
+            border: 1px solid rgba(230, 92, 92, 0.15);
+            padding: 2px 12px;
+            border-radius: 40px;
+            color: #e65c5c;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .verify-btn {
+            background: rgba(94, 92, 230, 0.1);
+            border: 1px solid rgba(94, 92, 230, 0.15);
+            padding: 2px 12px;
+            border-radius: 40px;
+            color: #5e5ce6;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .dm-chat-container {
+            margin-top: 12px;
+        }
+
+        .dm-chat-container .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .dm-messages {
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: 16px;
+            padding: 10px;
+            min-height: 100px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .dm-messages .msg {
+            padding: 6px 12px;
+            border-radius: 16px;
+            margin: 4px 0;
+            font-size: 13px;
+            max-width: 85%;
+        }
+
+        .dm-messages .msg.me {
+            background: rgba(94, 92, 230, 0.15);
+            margin-right: auto;
+            text-align: right;
+        }
+
+        .dm-messages .msg.other {
+            background: rgba(255, 255, 255, 0.04);
+            margin-left: auto;
+            text-align: left;
+        }
+
+        .dm-input-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .dm-input-row input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 40px;
+            padding: 8px 14px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .dm-input-row input:focus {
+            border-color: #5e5ce6;
+        }
+
+        .dm-input-row .btn {
+            width: auto;
+            padding: 6px 16px;
+            font-size: 12px;
+        }
+
+        .ghost-badge {
+            font-size: 14px;
+        }
+
+        .channel-news {
+            border-color: rgba(212, 165, 58, 0.15);
+        }
+
+        .channel-news .news-label {
+            color: #d4a53a;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* Scrollbar for dm */
+        .dm-messages::-webkit-scrollbar {
+            width: 3px;
+        }
+        .dm-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .dm-messages::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+    <div class="status-bar">
+        <span>9:41</span>
+        <span><i class="fas fa-wifi"></i> <i class="fas fa-battery-three-quarters"></i></span>
+    </div>
+
+    <div class="app-header">
+        <div class="app-title">Eetay<span>.</span></div>
+        <div class="header-actions">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-bell"></i>
+        </div>
+    </div>
+
+    <!-- AUTH -->
+    <div id="authCard" class="auth-card">
+        <div class="auth-tabs">
+            <div class="auth-tab active" data-authtab="login">ورود</div>
+            <div class="auth-tab" data-authtab="register">ثبت‌نام</div>
+        </div>
+
+        <div id="loginForm">
+            <input type="text" id="loginUsername" placeholder="نام کاربری" />
+            <input type="password" id="loginPassword" placeholder="رمز عبور" />
+            <button class="btn" id="loginBtn">ورود</button>
+        </div>
+
+        <div id="registerForm" class="hidden">
+            <input type="text" id="registerUsername" placeholder="نام کاربری جدید" />
+            <input type="password" id="registerPassword" placeholder="رمز عبور" />
+            <input type="password" id="registerPasswordConfirm" placeholder="تکرار رمز عبور" />
+            <button class="btn" id="registerBtn">ساخت حساب</button>
+        </div>
+
+        <p style="font-size:11px; color:rgba(255,255,255,0.15); margin-top:10px; text-align:center;">
+            با ساخت حساب، قوانین را می‌پذیرید.
+        </p>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="mainApp" class="hidden">
+
+        <div class="tab-bar">
+            <div class="tab-item active" data-tab="feed">خانه</div>
+            <div class="tab-item" data-tab="explore">چنل‌ها</div>
+            <div class="tab-item" data-tab="dm">پیوی</div>
+            <div class="tab-item" data-tab="profile">پروفایل</div>
+        </div>
+
+        <!-- FEED -->
+        <div id="tabFeed">
+            <div class="composer">
+                <textarea id="postText" placeholder="چیزی بنویس ..."></textarea>
+                <div class="composer-actions">
+                    <div>
+                        <i class="fas fa-image" id="imageUploadBtn"></i>
+                        <i class="fas fa-video"></i>
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <button class="btn" id="postBtn">پست</button>
+                </div>
+                <input type="file" id="postImageInput" accept="image/*" style="display:none" />
+            </div>
+            <div id="feedContainer"></div>
+        </div>
+
+        <!-- EXPLORE -->
+        <div id="tabExplore" class="hidden">
+            <div class="channel-card channel-news">
+                <div class="flex-between">
+                    <div>
+                        <i class="fas fa-newspaper" style="color:#d4a53a;"></i>
+                        <strong>خبری Eetay</strong>
+                        <span class="tick tick-gold"><i class="fas fa-check-circle"></i></span>
+                        <span class="news-label">طلایی</span>
+                    </div>
+                    <span class="text-muted">همه دنبال کرده‌اند</span>
+                </div>
+                <p class="text-muted mt-8" style="font-size:12px;">آخرین اخبار فناوری و شبکه</p>
+            </div>
+            <div id="channelList"></div>
+            <div id="ownerChannelPanel" class="owner-panel hidden">
+                <h4><i class="fas fa-crown"></i> پنل مدیریت مالک</h4>
+                <div style="margin:6px 0;">
+                    <input type="text" id="banUsernameInput" placeholder="نام کاربری برای مسدودسازی" style="width:100%;" />
+                    <div class="panel-row" style="margin-top:6px;">
+                        <button class="btn btn-danger" id="banUserBtn" style="flex:1;">مسدود کردن</button>
+                    </div>
+                </div>
+                <div class="panel-row">
+                    <input type="text" id="verifyUsernameInput" placeholder="نام کاربری برای تیک" style="flex:1;" />
+                    <button class="btn" id="verifyAddBtn" style="flex:1; background:#5e5ce6;">تیک آبی</button>
+                    <button class="btn btn-secondary" id="verifyRemoveBtn" style="flex:1;">برداشتن تیک</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DM -->
+        <div id="tabDm" class="hidden">
+            <div style="display:flex; justify-content:space-between; margin:6px 0;">
+                <span style="font-size:14px; font-weight:600;"><i class="fas fa-comment-dots"></i> پیوی‌ها</span>
+            </div>
+            <div id="dmList" class="dm-list"></div>
+            <div id="dmChat" class="dm-chat-container hidden">
+                <div class="chat-header">
+                    <span id="dmChatUser" class="text-muted"></span>
+                    <button class="btn btn-secondary btn-small" id="dmCloseBtn">بستن</button>
+                </div>
+                <div id="dmMessages" class="dm-messages"></div>
+                <div class="dm-input-row">
+                    <input type="text" id="dmInput" placeholder="پیام..." />
+                    <button class="btn" id="dmSendBtn">ارسال</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="tabProfile" class="hidden">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatarContainer">
+                    <i class="fas fa-user" id="profileAvatarIcon"></i>
+                    <div class="upload-overlay">تغییر عکس</div>
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" />
+                <h3 id="profileUsername" style="font-size:18px;">@user</h3>
+                <div id="profileBadges" style="margin:4px 0;"></div>
+                <div class="profile-bio" id="profileBio">بیوگرافی خود را وارد کنید</div>
+                <div class="profile-stats">
+                    <div class="stat"><div class="num" id="followersCount">0</div><div class="label">دنبال‌کننده</div></div>
+                    <div class="stat"><div class="num" id="followingCount">0</div><div class="label">دنبال‌شونده</div></div>
+                    <div class="stat"><div class="num" id="postsCount">0</div><div class="label">پست</div></div>
+                </div>
+                <button class="btn btn-secondary btn-small" id="logoutBtn" style="width:auto; padding:6px 24px; font-size:13px;">خروج</button>
+            </div>
+
+            <div class="profile-tabs">
+                <div class="ptab active" data-ptab="posts">پست‌ها</div>
+                <div class="ptab" data-ptab="followers">دنبال‌کنندگان</div>
+                <div class="ptab" data-ptab="following">دنبال‌شونده‌ها</div>
+            </div>
+
+            <div id="profileContent" class="profile-posts"></div>
+
+            <div id="ownerPanel" class="owner-panel hidden">
+                <h4><i class="fas fa-ghost"></i> پنل مالک</h4>
+                <div class="panel-row">
+                    <button class="btn btn-secondary btn-small" id="toggleGhostBtn" style="flex:1;">نشان روح</button>
+                    <button class="btn btn-secondary btn-small" id="togglePurpleTickBtn" style="flex:1;">تیک بنفش</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ============================================================
+        // DATA
+        // ============================================================
+        let users = [];
+        let posts = [];
+        let currentUser = null;
+        let currentDmTarget = null;
+        let owner = null;
+        let dmMessages = {};
+        let currentProfileTab = 'posts';
+        let viewingProfile = null;
+
+        const OWNER_USERNAME = 'eetay_owner';
+        const OWNER_PASSWORD = 'Eetay@2026';
+
+        const newsChannel = {
+            id: 'news_channel',
+            name: 'خبری Eetay',
+            isNews: true,
+            followers: [],
+            verified: 'gold'
+        };
+
+        // ============================================================
+        // INIT - Only owner, no demo users
+        // ============================================================
+        function initData() {
+            const ownerUser = {
+                username: OWNER_USERNAME,
+                password: OWNER_PASSWORD,
+                isOwner: true,
+                isGhost: true,
+                verified: 'purple',
+                followers: [],
+                following: [],
+                banned: [],
+                online: true,
+                avatar: null,
+                bio: 'مدیر و بنیان‌گذار Eetay'
+            };
+            users.push(ownerUser);
+            owner = ownerUser;
+            newsChannel.followers = [OWNER_USERNAME];
+        }
+
+        // ============================================================
+        // HELPERS
+        // ============================================================
+        function getUser(username) {
+            return users.find(u => u.username === username);
+        }
+
+        function getPosts() {
+            return posts.slice().sort((a, b) => b.timestamp - a.timestamp);
+        }
+
+        function getUserPosts(username) {
+            return posts.filter(p => p.author === username).sort((a, b) => b.timestamp - a.timestamp);
+        }
+
+        function isBanned(username) {
+            if (!owner) return false;
+            return owner.banned.includes(username);
+        }
+
+        function followUser(currentUsername, targetUsername) {
+            if (currentUsername === targetUsername) return;
+            const target = getUser(targetUsername);
+            if (!target) return;
+            if (targetUsername === OWNER_USERNAME) return;
+            const curr = getUser(currentUsername);
+            if (!curr) return;
+            if (curr.following.includes(targetUsername)) {
+                curr.following = curr.following.filter(u => u !== targetUsername);
+                target.followers = target.followers.filter(u => u !== currentUsername);
+            } else {
+                curr.following.push(targetUsername);
+                target.followers.push(currentUsername);
+            }
+            renderAll();
+        }
+
+        function isFollowing(currentUsername, targetUsername) {
+            const curr = getUser(currentUsername);
+            if (!curr) return false;
+            return curr.following.includes(targetUsername);
+        }
+
+        function toggleVerified(username, type) {
+            const user = getUser(username);
+            if (!user) return;
+            if (type === 'add') {
+                if (user.verified === 'blue') {
+                    user.verified = null;
+                } else {
+                    user.verified = 'blue';
+                }
+            } else if (type === 'remove') {
+                user.verified = null;
+            }
+            renderAll();
+        }
+
+        function togglePurpleTick() {
+            if (!owner) return;
+            if (owner.verified === 'purple') {
+                owner.verified = null;
+            } else {
+                owner.verified = 'purple';
+            }
+            renderAll();
+        }
+
+        function toggleGhostBadge() {
+            if (!owner) return;
+            owner.isGhost = !owner.isGhost;
+            renderAll();
+        }
+
+        function banUser(username) {
+            if (!owner) return;
+            if (username === OWNER_USERNAME) return;
+            const target = getUser(username);
+            if (!target) return;
+            if (!owner.banned.includes(username)) {
+                owner.banned.push(username);
+                target.followers = [];
+                target.following = [];
+                const idx = newsChannel.followers.indexOf(username);
+                if (idx > -1) newsChannel.followers.splice(idx, 1);
+                posts = posts.filter(p => p.author !== username);
+            }
+            renderAll();
+        }
+
+        function toggleLike(postId, username) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            const idx = post.likes.indexOf(username);
+            if (idx > -1) {
+                post.likes.splice(idx, 1);
+            } else {
+                post.likes.push(username);
+            }
+            renderFeed();
+        }
+
+        function addComment(postId, username, text) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            post.comments.push({ author: username, text, timestamp: Date.now() });
+            renderFeed();
+        }
+
+        function sendDm(from, to, text) {
+            if (!dmMessages[from]) dmMessages[from] = {};
+            if (!dmMessages[from][to]) dmMessages[from][to] = [];
+            dmMessages[from][to].push({ from, text, time: Date.now() });
+
+            if (!dmMessages[to]) dmMessages[to] = {};
+            if (!dmMessages[to][from]) dmMessages[to][from] = [];
+            dmMessages[to][from].push({ from, text, time: Date.now() });
+        }
+
+        function getDmMessages(user1, user2) {
+            if (!dmMessages[user1]) return [];
+            if (!dmMessages[user1][user2]) return [];
+            return dmMessages[user1][user2];
+        }
+
+        function addPost(author, text, media) {
+            posts.push({
+                id: 'p' + Date.now(),
+                author,
+                text,
+                media: media || null,
+                timestamp: Date.now(),
+                likes: [],
+                comments: []
+            });
+            renderFeed();
+        }
+
+        // ============================================================
+        // RENDER
+        // ============================================================
+        function renderFeed() {
+            const container = document.getElementById('feedContainer');
+            if (!container) return;
+            const allPosts = getPosts();
+            if (allPosts.length === 0) {
+                container.innerHTML = `<div class="text-muted" style="text-align:center; padding:30px;">هیچ پستی وجود ندارد</div>`;
+                return;
+            }
+            let html = '';
+            allPosts.forEach(p => {
+                const author = getUser(p.author);
+                if (!author) return;
+                if (isBanned(p.author)) return;
+
+                let tick = '';
+                if (author.verified === 'blue') tick = `<span class="tick tick-blue"><i class="fas fa-check-circle"></i></span>`;
+                else if (author.verified === 'purple') tick = `<span class="tick tick-purple"><i class="fas fa-check-circle"></i></span>`;
+                else if (author.verified === 'gold') tick = `<span class="tick tick-gold"><i class="fas fa-check-circle"></i></span>`;
+
+                let avatarHtml = '';
+                if (author.avatar) {
+                    avatarHtml = `<img src="${author.avatar}" alt="${author.username}" />`;
+                } else {
+                    avatarHtml = `<i class="fas fa-user"></i>`;
+                }
+
+                let mediaHtml = '';
+                if (p.media && p.media.startsWith('data:image')) {
+                    mediaHtml = `<div class="media-content"><img src="${p.media}" alt="تصویر" /></div>`;
+                }
+
+                const isLiked = p.likes.includes(currentUser?.username);
+                const likeClass = isLiked ? 'liked' : '';
+
+                let commentsHtml = '';
+                if (p.comments && p.comments.length > 0) {
+                    commentsHtml = p.comments.map(c => {
+                        const commentAuthor = getUser(c.author);
+                        let commentAvatar = '';
+                        if (commentAuthor?.avatar) {
+                            commentAvatar = `<img src="${commentAuthor.avatar}" alt="${c.author}" />`;
+                        } else {
+                            commentAvatar = `<i class="fas fa-user"></i>`;
+                        }
+                        return `<div class="comment">
+                            <div class="avatar-small">${commentAvatar}</div>
+                            <div class="comment-text"><strong>@${c.author}</strong> ${c.text}</div>
+                        </div>`;
+                    }).join('');
+                }
+
+                const ownerTag = author.isOwner ? `<span class="owner-tag">مالک</span>` : '';
+                const ghostIcon = author.isGhost ? `<span class="ghost">👻</span>` : '';
+
+                html += `
+                    <div class="feed-item" data-postid="${p.id}">
+                        <div class="user">
+                            <div class="avatar" data-profile="${p.author}">${avatarHtml}</div>
+                            <span class="username">@${p.author}</span>
+                            ${tick}
+                            ${ownerTag}
+                            ${ghostIcon}
+                            <span class="time">${new Date(p.timestamp).toLocaleTimeString('fa', {hour:'2-digit',minute:'2-digit'})}</span>
+                        </div>
+                        <div class="content">${p.text}</div>
+                        ${mediaHtml}
+                        <div class="actions">
+                            <span><i class="fas fa-heart ${likeClass}" data-like="${p.id}"></i> ${p.likes.length}</span>
+                            <span><i class="fas fa-comment" data-comment="${p.id}"></i> ${p.comments.length}</span>
+                            <span><i class="far fa-bookmark"></i></span>
+                        </div>
+                        <div class="comments-section" id="comments-${p.id}" style="display:none;">
+                            <div id="comments-list-${p.id}">${commentsHtml}</div>
+                            <div class="comment-input">
+                                <input type="text" id="commentInput-${p.id}" placeholder="نظر خود را بنویسید..." />
+                                <button class="btn btn-small" data-comment-submit="${p.id}">ارسال</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+
+            // Click avatar to view profile
+            container.querySelectorAll('[data-profile]').forEach(el => {
+                el.addEventListener('click', function() {
+                    const username = this.dataset.profile;
+                    viewProfile(username);
+                });
+            });
+
+            container.querySelectorAll('[data-like]').forEach(el => {
+                el.addEventListener('click', function() {
+                    if (!currentUser) return;
+                    const postId = this.dataset.like;
+                    toggleLike(postId, currentUser.username);
+                });
+            });
+
+            container.querySelectorAll('[data-comment]').forEach(el => {
+                el.addEventListener('click', function() {
+                    const postId = this.dataset.comment;
+                    const section = document.getElementById(`comments-${postId}`);
+                    if (section) {
+                        section.style.display = section.style.display === 'none' ? 'block' : 'none';
+                    }
+                });
+            });
+
+            container.querySelectorAll('[data-comment-submit]').forEach(el => {
+                el.addEventListener('click', function() {
+                    if (!currentUser) return;
+                    const postId = this.dataset.commentSubmit;
+                    const input = document.getElementById(`commentInput-${postId}`);
+                    if (!input) return;
+                    const text = input.value.trim();
+                    if (!text) return;
+                    addComment(postId, currentUser.username, text);
+                    input.value = '';
+                });
+            });
+
+            container.querySelectorAll('[id^="commentInput-"]').forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const postId = this.id.replace('commentInput-', '');
+                        const btn = document.querySelector(`[data-comment-submit="${postId}"]`);
+                        if (btn) btn.click();
+                    }
+                });
+            });
+        }
+
+        function renderChannels() {
+            const container = document.getElementById('channelList');
+            if (!container) return;
+            let html = '';
+
+            users.forEach(u => {
+                if (u.username === OWNER_USERNAME) return;
+                if (isBanned(u.username)) return;
+                const isFollowingUser = isFollowing(currentUser?.username, u.username);
+                const followClass = isFollowingUser ? 'following' : '';
+                let tick = '';
+                if (u.verified === 'blue') tick = `<span class="tick tick-blue"><i class="fas fa-check-circle"></i></span>`;
+                else if (u.verified === 'purple') tick = `<span class="tick tick-purple"><i class="fas fa-check-circle"></i></span>`;
+
+                html += `
+                    <div class="channel-card" data-channel="${u.username}">
+                        <div class="flex-between">
+                            <div>
+                                <i class="fas fa-user-circle"></i>
+                                <strong>@${u.username}</strong>
+                                ${tick}
+                            </div>
+                            <div>
+                                <button class="follow-btn ${followClass}" data-target="${u.username}">${isFollowingUser ? 'دنبال شده' : 'دنبال کن'}</button>
+                                ${currentUser?.isOwner ? `<button class="ban-btn" data-ban="${u.username}">مسدود</button>` : ''}
+                                ${currentUser?.isOwner ? `<button class="verify-btn" data-verify="${u.username}">تیک</button>` : ''}
+                            </div>
+                        </div>
+                        <div class="text-muted mt-8" style="font-size:11px;">
+                            ${u.online ? '<span class="online-dot"></span> آنلاین' : '<span class="online-dot offline-dot"></span> آفلاین'}
+                            <span style="margin-right:12px;">${u.followers.length} دنبال‌کننده</span>
+                            <span style="margin-right:8px;">${getUserPosts(u.username).length} پست</span>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+
+            container.querySelectorAll('.channel-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (e.target.closest('button')) return;
+                    const username = this.dataset.channel;
+                    if (username) viewProfile(username);
+                });
+            });
+
+            container.querySelectorAll('.follow-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const target = this.dataset.target;
+                    if (currentUser) {
+                        followUser(currentUser.username, target);
+                    }
+                });
+            });
+
+            container.querySelectorAll('[data-verify]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const target = this.dataset.target;
+                    if (currentUser?.isOwner) {
+                        toggleVerified(target, 'add');
+                    }
+                });
+            });
+
+            container.querySelectorAll('[data-ban]').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const target = this.dataset.target;
+                    if (currentUser?.isOwner) {
+                        banUser(target);
+                    }
+                });
+            });
+        }
+
+        function renderDm() {
+            const container = document.getElementById('dmList');
+            if (!container) return;
+            let html = '';
+            users.forEach(u => {
+                if (u.username === currentUser?.username) return;
+                if (isBanned(u.username)) return;
+                const isOwner = u.username === OWNER_USERNAME;
+                if (isOwner && !currentUser?.isOwner) {
+                    // show but disabled
+                }
+                html += `
+                    <div class="dm-item" data-dm="${u.username}">
+                        <i class="fas fa-user-circle" style="font-size:24px; color:rgba(255,255,255,0.2);"></i>
+                        <span style="font-size:14px;"><strong>@${u.username}</strong> ${u.online ? '<span class="online-dot"></span>' : '<span class="online-dot offline-dot"></span>'}</span>
+                        ${u.isGhost ? '<span class="ghost-badge">👻</span>' : ''}
+                        ${isOwner ? '<span style="font-size:9px; background:rgba(94,92,230,0.15); padding:1px 10px; border-radius:40px; color:#5e5ce6;">مالک</span>' : ''}
+                        <span style="margin-right:auto; font-size:12px; color:rgba(255,255,255,0.15);"><i class="fas fa-chevron-left"></i></span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+
+            container.querySelectorAll('.dm-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const target = this.dataset.dm;
+                    if (target === OWNER_USERNAME && !currentUser?.isOwner) {
+                        alert('مالک پیوی را مسدود کرده است.');
+                        return;
+                    }
+                    currentDmTarget = target;
+                    document.getElementById('dmChat').classList.remove('hidden');
+                    document.getElementById('dmChatUser').textContent = `@${target}`;
+                    renderDmMessages(target);
+                });
+            });
+        }
+
+        function renderDmMessages(target) {
+            const container = document.getElementById('dmMessages');
+            if (!container) return;
+            const msgs = getDmMessages(currentUser?.username, target);
+            if (msgs.length === 0) {
+                container.innerHTML = `<div class="text-muted" style="text-align:center; padding:20px;">هنوز پیامی ارسال نشده است.</div>`;
+                return;
+            }
+            let html = '';
+            msgs.forEach(m => {
+                const isMe = m.from === currentUser?.username;
+                html += `<div class="msg ${isMe ? 'me' : 'other'}">${m.text}</div>`;
+            });
+            container.innerHTML = html;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function viewProfile(username) {
+            const user = getUser(username);
+            if (!user) return;
+            viewingProfile = user;
+            switchTab('profile');
+            renderProfileView();
+        }
+
+        function renderProfileView() {
+            const user = viewingProfile || currentUser;
+            if (!user) return;
+
+            document.getElementById('profileUsername').textContent = `@${user.username}`;
+
+            // Avatar
+            const avatarContainer = document.getElementById('profileAvatarContainer');
+            const avatarIcon = document.getElementById('profileAvatarIcon');
+            if (user.avatar) {
+                avatarIcon.innerHTML = `<img src="${user.avatar}" style="width:100%;height:100%;object-fit:cover;" />`;
+            } else {
+                avatarIcon.innerHTML = `<i class="fas fa-user"></i>`;
+            }
+
+            // Only allow avatar change for current user
+            if (user.username !== currentUser?.username) {
+                avatarContainer.style.cursor = 'default';
+                avatarContainer.querySelector('.upload-overlay').style.display = 'none';
+            } else {
+                avatarContainer.style.cursor = 'pointer';
+                avatarContainer.querySelector('.upload-overlay').style.display = 'block';
+            }
+
+            // Badges
+            let badges = '';
+            if (user.verified === 'blue') badges += `<span class="tick tick-blue"><i class="fas fa-check-circle"></i></span> `;
+            if (user.verified === 'purple') badges += `<span class="tick tick-purple"><i class="fas fa-check-circle"></i></span> `;
+            if (user.verified === 'gold') badges += `<span class="tick tick-gold"><i class="fas fa-check-circle"></i></span> `;
+            if (user.isGhost) badges += `<span class="ghost-badge">👻</span>`;
+            if (user.isOwner) badges += `<span class="owner-tag">مالک</span>`;
+            document.getElementById('profileBadges').innerHTML = badges;
+
+            document.getElementById('profileBio').textContent = user.bio || 'بیوگرافی خود را وارد کنید';
+
+            document.getElementById('followersCount').textContent = user.followers.length;
+            document.getElementById('followingCount').textContent = user.following.length;
+            document.getElementById('postsCount').textContent = getUserPosts(user.username).length;
+
+            // Owner panel
+            const panel = document.getElementById('ownerPanel');
+            if (currentUser?.isOwner && user.username === currentUser.username) {
+                panel.classList.remove('hidden');
+            } else {
+                panel.classList.add('hidden');
+            }
+
+            // Show profile content based on tab
+            renderProfileContent(user);
+        }
+
+        function renderProfileContent(user) {
+            const container = document.getElementById('profileContent');
+            if (!container) return;
+
+            if (currentProfileTab === 'posts') {
+                const userPosts = getUserPosts(user.username);
+                if (userPosts.length === 0) {
+                    container.innerHTML = `<div class="text-muted" style="text-align:center; padding:20px;">هیچ پستی وجود ندارد</div>`;
+                    return;
+                }
+                let html = '';
+                userPosts.forEach(p => {
+                    let media = '';
+                    if (p.media && p.media.startsWith('data:image')) {
+                        media = `<div class="media-content" style="margin-top:6px;"><img src="${p.media}" style="max-height:150px;" /></div>`;
+                    }
+                    html += `
+                        <div class="mini-post">
+                            <div class="mini-text">${p.text}</div>
+                            ${media}
+                            <div class="mini-meta">❤️ ${p.likes.length} · 💬 ${p.comments.length} · ${new Date(p.timestamp).toLocaleTimeString('fa', {hour:'2-digit',minute:'2-digit'})}</div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            } else if (currentProfileTab === 'followers') {
+                if (user.followers.length === 0) {
+                    container.innerHTML = `<div class="text-muted" style="text-align:center; padding:20px;">هیچ دنبال‌کننده‌ای وجود ندارد</div>`;
+                    return;
+                }
+                let html = '';
+                user.followers.forEach(f => {
+                    const fu = getUser(f);
+                    if (!fu) return;
+                    html += `<div class="mini-post" style="cursor:pointer;" data-view="${f}">@${f} ${fu.isOwner ? '👑' : ''}</div>`;
+                });
+                container.innerHTML = html;
+                container.querySelectorAll('[data-view]').forEach(el => {
+                    el.addEventListener('click', function() {
+                        viewProfile(this.dataset.view);
+                    });
+                });
+            } else if (currentProfileTab === 'following') {
+                if (user.following.length === 0) {
+                    container.innerHTML = `<div class="text-muted" style="text-align:center; padding:20px;">هیچ کسی را دنبال نمی‌کند</div>`;
+                    return;
+                }
+                let html = '';
+                user.following.forEach(f => {
+                    const fu = getUser(f);
+                    if (!fu) return;
+                    html += `<div class="mini-post" style="cursor:pointer;" data-view="${f}">@${f} ${fu.isOwner ? '👑' : ''}</div>`;
+                });
+                container.innerHTML = html;
+                container.querySelectorAll('[data-view]').forEach(el => {
+                    el.addEventListener('click', function() {
+                        viewProfile(this.dataset.view);
+                    });
+                });
+            }
+        }
+
+        function renderAll() {
+            renderFeed();
+            renderChannels();
+            renderDm();
+            if (viewingProfile || currentUser) {
+                renderProfileView();
+            }
+        }
+
+        // ============================================================
+        // TAB SWITCHING
+        // ============================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            const tabEl = document.querySelector(`.tab-item[data-tab="${tabId}"]`);
+            if (tabEl) tabEl.classList.add('active');
+
+            document.getElementById('tabFeed').classList.add('hidden');
+            document.getElementById('tabExplore').classList.add('hidden');
+            document.getElementById('tabDm').classList.add('hidden');
+            document.getElementById('tabProfile').classList.add('hidden');
+
+            if (tabId === 'feed') document.getElementById('tabFeed').classList.remove('hidden');
+            else if (tabId === 'explore') document.getElementById('tabExplore').classList.remove('hidden');
+            else if (tabId === 'dm') document.getElementById('tabDm').classList.remove('hidden');
+            else if (tabId === 'profile') {
+                document.getElementById('tabProfile').classList.remove('hidden');
+                if (!viewingProfile || viewingProfile.username !== currentUser?.username) {
+                    viewingProfile = currentUser;
+                }
+                renderProfileView();
+            }
+
+            renderAll();
+        }
+
+        // ============================================================
+        // AUTH
+        // ============================================================
+        function login(username, password) {
+            const user = users.find(u => u.username === username && u.password === password);
+            if (!user) {
+                alert('نام کاربری یا رمز عبور اشتباه است.');
+                return false;
+            }
+            if (isBanned(username)) {
+                alert('این حساب مسدود شده است.');
+                return false;
+            }
+            currentUser = user;
+            viewingProfile = user;
+            document.getElementById('authCard').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            renderAll();
+            return true;
+        }
+
+        function register(username, password, confirm) {
+            if (password !== confirm) {
+                alert('رمز عبور و تکرار آن مطابقت ندارند.');
+                return false;
+            }
+            if (users.find(u => u.username === username)) {
+                alert('این نام کاربری قبلاً ثبت شده است.');
+                return false;
+            }
+            if (username.length < 3) {
+                alert('نام کاربری باید حداقل ۳ کاراکتر باشد.');
+                return false;
+            }
+            const newUser = {
+                username,
+                password,
+                isOwner: false,
+                isGhost: false,
+                verified: null,
+                followers: [],
+                following: [OWNER_USERNAME],
+                online: true,
+                avatar: null,
+                bio: ''
+            };
+            users.push(newUser);
+            newsChannel.followers.push(username);
+            // Owner follows back all users
+            const ownerUser = getUser(OWNER_USERNAME);
+            if (ownerUser && !ownerUser.following.includes(username)) {
+                ownerUser.following.push(username);
+                newUser.followers.push(OWNER_USERNAME);
+            }
+            currentUser = newUser;
+            viewingProfile = newUser;
+            document.getElementById('authCard').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            renderAll();
+            return true;
+        }
+
+        // ============================================================
+        // EVENTS
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initData();
+
+            // Auth tabs
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const tabName = this.dataset.authtab;
+                    document.getElementById('loginForm').classList.toggle('hidden', tabName !== 'login');
+                    document.getElementById('registerForm').classList.toggle('hidden', tabName !== 'register');
+                });
+            });
+
+            // Login
+            document.getElementById('loginBtn').addEventListener('click', function() {
+                const username = document.getElementById('loginUsername').value.trim();
+                const password = document.getElementById('loginPassword').value.trim();
+                if (!username || !password) {
+                    alert('نام کاربری و رمز را وارد کنید.');
+                    return;
+                }
+                login(username, password);
+            });
+
+            // Register
+            document.getElementById('registerBtn').addEventListener('click', function() {
+                const username = document.getElementById('registerUsername').value.trim();
+                const password = document.getElementById('registerPassword').value.trim();
+                const confirm = document.getElementById('registerPasswordConfirm').value.trim();
+                register(username, password, confirm);
+            });
+
+            // Enter key for auth
+            document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') document.getElementById('loginBtn').click();
+            });
+            document.getElementById('registerPasswordConfirm').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') document.getElementById('registerBtn').click();
+            });
+
+            // Post
+            document.getElementById('postBtn').addEventListener('click', function() {
+                if (!currentUser) return;
+                const text = document.getElementById('postText').value.trim();
+                if (!text) return;
+                addPost(currentUser.username, text, null);
+                document.getElementById('postText').value = '';
+            });
+
+            // Image upload
+            document.getElementById('imageUploadBtn').addEventListener('click', function() {
+                document.getElementById('postImageInput').click();
+            });
+
+            document.getElementById('postImageInput').addEventListener('change', function(e) {
+                const file = this.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    if (!currentUser) return;
+                    const text = document.getElementById('postText').value.trim() || '📸 تصویر جدید';
+                    addPost(currentUser.username, text, ev.target.result);
+                    document.getElementById('postText').value = '';
+                    document.getElementById('postImageInput').value = '';
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Avatar upload
+            document.getElementById('profileAvatarContainer').addEventListener('click', function() {
+                if (viewingProfile && viewingProfile.username !== currentUser?.username) return;
+                document.getElementById('avatarInput').click();
+            });
+
+            document.getElementById('avatarInput').addEventListener('change', function(e) {
+                const file = this.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    if (currentUser) {
+                        currentUser.avatar = ev.target.result;
+                        renderProfileView();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                currentUser = null;
+                viewingProfile = null;
+                document.getElementById('authCard').classList.remove('hidden');
+                document.getElementById('mainApp').classList.add('hidden');
+                document.getElementById('dmChat').classList.add('hidden');
+            });
+
+            // Tabs
+            document.querySelectorAll('.tab-item').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    switchTab(tabId);
+                });
+            });
+
+            // Profile tabs
+            document.querySelectorAll('.ptab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    currentProfileTab = this.dataset.ptab;
+                    renderProfileView();
+                });
+            });
+
+            // DM
+            document.getElementById('dmCloseBtn').addEventListener('click', function() {
+                document.getElementById('dmChat').classList.add('hidden');
+            });
+
+            document.getElementById('dmSendBtn').addEventListener('click', function() {
+                const input = document.getElementById('dmInput');
+                const msg = input.value.trim();
+                if (!msg || !currentDmTarget || !currentUser) return;
+                if (currentDmTarget === OWNER_USERNAME && !currentUser.isOwner) {
+                    alert('مالک پیوی را مسدود کرده است.');
+                    return;
+                }
+                sendDm(currentUser.username, currentDmTarget, msg);
+                renderDmMessages(currentDmTarget);
+                input.value = '';
+            });
+
+            document.getElementById('dmInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('dmSendBtn').click();
+                }
+            });
+
+            // Owner panel
+            document.getElementById('toggleGhostBtn')?.addEventListener('click', function() {
+                toggleGhostBadge();
+            });
+
+            document.getElementById('togglePurpleTickBtn')?.addEventListener('click', function() {
+                togglePurpleTick();
+            });
+
+            // Ban user (from owner panel)
+            document.getElementById('banUserBtn')?.addEventListener('click', function() {
+                const username = document.getElementById('banUsernameInput').value.trim();
+                if (!username) return;
+                banUser(username);
+                document.getElementById('banUsernameInput').value = '';
+            });
+
+            // Verify add
+            document.getElementById('verifyAddBtn')?.addEventListener('click', function() {
+                const username = document.getElementById('verifyUsernameInput').value.trim();
+                if (!username) return;
+                toggleVerified(username, 'add');
+                document.getElementById('verifyUsernameInput').value = '';
+            });
+
+            // Verify remove
+            document.getElementById('verifyRemoveBtn')?.addEventListener('click', function() {
+                const username = document.getElementById('verifyUsernameInput').value.trim();
+                if (!username) return;
+                toggleVerified(username, 'remove');
+                document.getElementById('verifyUsernameInput').value = '';
+            });
+
+            // Enter key for owner inputs
+            document.getElementById('banUsernameInput')?.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') document.getElementById('banUserBtn').click();
+            });
+            document.getElementById('verifyUsernameInput')?.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    if (document.getElementById('verifyAddBtn').style.opacity !== '0.5') {
+                        document.getElementById('verifyAddBtn').click();
+                    }
+                }
+            });
+
+            // Default tab
+            switchTab('feed');
+        });
+
+    })();
+</script>
+
+</body>
+</html>
